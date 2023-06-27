@@ -17,7 +17,11 @@
 #include <linux/version.h>
 #include <linux/module.h>
 #include <linux/types.h>
+#ifdef CONFIG_PREEMPT_RT
+#include <linux/spinlock_types.h>
+#else
 #include <linux/rwlock_types.h>
+#endif
 #include <linux/hashtable.h>
 #include <linux/inetdevice.h>
 #include <linux/etherdevice.h>
